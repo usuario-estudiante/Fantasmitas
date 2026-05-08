@@ -11,13 +11,13 @@ import javax.swing.Timer;
 import modelo.Laberinto;
 import modelo.Fantasma;
 import modelo.busqueda.FantasmaBusqueda;
-import modelo.pacMan;
+import modelo.PacMan;
 
 public class PanelJuego extends JPanel implements KeyListener {
 
     private Laberinto laberinto;
     private Fantasma[] fantasmas;
-    private pacMan pacman;
+    private PacMan pacman;
 
     private Fantasma f1;
     private Fantasma f2;
@@ -81,13 +81,13 @@ public class PanelJuego extends JPanel implements KeyListener {
      */
     private void initEntidades() {
         laberinto = new Laberinto();
-        pacman = new pacMan(1, 1, Color.BLUE, laberinto);
+        pacman = new PacMan(1, 1, Color.BLUE, laberinto);
 
         fantasmas = new Fantasma[3];
 
-        f1 = new Fantasma(8, 8, Color.yellow, laberinto);
-        f2 = new Fantasma(1, 8, Color.yellow, laberinto);
-        f3 = new Fantasma(8, 1, Color.yellow, laberinto);
+        f1 = new Fantasma(8, 8, Color.yellow, laberinto,pacman);
+        f2 = new Fantasma(1, 8, Color.yellow, laberinto,pacman);
+        f3 = new Fantasma(8, 1, Color.yellow, laberinto,pacman);
         
         fb1 = new FantasmaBusqueda();        
         fb2 = new FantasmaBusqueda();        

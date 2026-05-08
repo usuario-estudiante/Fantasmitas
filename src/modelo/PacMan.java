@@ -1,11 +1,12 @@
 package modelo;
+
 import java.awt.Color;
-public class pacMan extends Entidad{
-    
-    private int x = 0;
+
+public class PacMan extends Entidad{
+        private int x = 0;
     private int y = 0;
     
-    public pacMan(int fila, int columna, Color color, Laberinto laberinto) {
+    public PacMan(int fila, int columna, Color color, Laberinto laberinto) {
         super(fila, columna, color, laberinto);
     }
     

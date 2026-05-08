@@ -1,45 +1,49 @@
 package modelo;
 
 import java.awt.Color;
+import java.awt.Rectangle;
 import java.util.Random;
 
 public class Fantasma extends Entidad {
 
     private Random r = new Random();
-
-    public Fantasma(int fila, int columna, Color color, Laberinto laberinto) {
+    private PacMan pacman;
+    
+    Rectangle fantom = new Rectangle();
+    
+    public Fantasma(int fila, int columna, Color color, Laberinto laberinto, PacMan pacman) {
         super(fila, columna, color, laberinto);
+        this.pacman = pacman;
     }
 
     @Override
     public void mover() {
-        int direccion = r.nextInt(4);
-
-        int nuevaFila = fila;
-        int nuevaColumna = columna;
-
-        switch (direccion) {
-            case 0 -> {
-                nuevaFila--;
-                break;
-            }
-            case 1 -> {
-                nuevaFila++;
-                break;
-            }
-            case 2 -> {
-                nuevaColumna--;
-                break;
-            }
-            case 3 -> {
-                nuevaColumna++;
-                break;
-            }
+        int filaB = fila;
+        int columnaB = columna;
+        
+        //Este va hacia abajo
+        while(true){
+            filaB ++;
+            break;
         }
-        if (laberinto.esCamino(nuevaFila, nuevaColumna)) {
-            fila = nuevaFila;
-            columna = nuevaColumna;
-        }
+        
+        //ESte va hacia arriba
+        while(true){
+            filaB --;
+            break;
+        } 
+        
+        //Este va hacia la derecha
+        while(true){
+            columnaB ++;
+            break;
+        }   
+        
+        //ESte va hacia la izquierda
+        while(true){
+            columnaB--;
+            break;
+        }  
     }
 
     public int getFila() {
